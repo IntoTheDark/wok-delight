@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "kitchen.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CookingPotWokMixin",
+    "WokLoadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

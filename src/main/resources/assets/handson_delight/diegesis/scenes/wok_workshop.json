@@ -1,0 +1,1328 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
+  "$comment": "Hands-On Delight PotBehavior scene adapted to the wok. Separate motion roots move the pot and its real laid-out food.",
+  "work_plane": 5,
+  "idle_visible": true,
+  "camera": {
+    "position": [
+      8,
+      39,
+      40
+    ],
+    "target": [
+      8,
+      3,
+      10
+    ],
+    "fov": 37
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "outline_color": "#FFFFE8C0"
+  },
+  "inventory_drawer": {
+    "side": "bottom",
+    "style": "minimal",
+    "always_open": true,
+    "compact": true,
+    "background": "#00000000",
+    "slot_color": "#8C1E140C"
+  },
+  "player": {
+    "grips": {
+      "ladle": [
+        0,
+        4.061,
+        11.391
+      ],
+      "hand_0": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "hand_1": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "hand_2": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "hand_3": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "hand_4": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "hand_5": {
+        "at": [
+          0,
+          -2,
+          0
+        ],
+        "when": "shown"
+      },
+      "handle": [
+        0,
+        7.4,
+        14
+      ]
+    },
+    "on": {
+      "stroke@ladle": "fold",
+      "stroke@handle": "toss"
+    },
+    "idle": "cook",
+    "poses": {
+      "cook": {
+        "body": [
+          4,
+          0,
+          0
+        ],
+        "head": [
+          2,
+          0,
+          0
+        ],
+        "left_arm": [
+          -8,
+          22,
+          0
+        ]
+      },
+      "toss": {
+        "body": [
+          -3,
+          0,
+          0
+        ],
+        "head": [
+          8,
+          0,
+          0
+        ],
+        "left_arm": [
+          -8,
+          22,
+          0
+        ]
+      }
+    },
+    "gestures": {
+      "toss": {
+        "hold": true,
+        "pose": "toss"
+      },
+      "fold": {
+        "hold": true,
+        "pose": "cook"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "pot_motion",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "pickable": false,
+      "children": [
+        {
+          "id": "pot",
+          "pos": [
+            8,
+            0,
+            8
+          ],
+          "pickable": false,
+          "visual": {
+            "model": "wok_in_motion:diegesis/wok",
+            "lit_as_block": true,
+            "anchor": [
+              8,
+              0,
+              8
+            ]
+          },
+          "children": [
+            {
+              "id": "wrist",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "pickable": false,
+              "children": [
+                {
+                  "id": "ladle",
+                  "strokes": true,
+                  "visual": {
+                    "model": "wok_in_motion:diegesis/spatula",
+                    "lit_as_block": true,
+                    "anchor": [
+                      8,
+                      0,
+                      3
+                    ]
+                  },
+                  "collider": {
+                    "from": [
+                      -0.91,
+                      0.378,
+                      3.649
+                    ],
+                    "to": [
+                      0.91,
+                      6.445,
+                      15.534
+                    ]
+                  },
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "handle",
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "collider": {
+                "from": [
+                  -1.92,
+                  3.9,
+                  7.2
+                ],
+                "to": [
+                  1.92,
+                  9.45,
+                  16.25
+                ]
+              },
+              "strokes": true,
+              "visual": {
+                "model": "wok_in_motion:diegesis/handle",
+                "lit_as_block": true,
+                "anchor": [
+                  8,
+                  0,
+                  8
+                ]
+              },
+              "pickable": true
+            },
+            {
+              "id": "wok_oil",
+              "pos": [
+                0,
+                1.035,
+                0
+              ],
+              "pickable": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food_motion",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "pickable": false,
+      "children": [
+        {
+          "id": "broth",
+          "pickable": false,
+          "tank": {
+            "tank": "broth",
+            "inner": {
+              "from": [
+                4,
+                1,
+                4
+              ],
+              "to": [
+                12,
+                5.7,
+                12
+              ]
+            }
+          }
+        },
+        {
+          "id": "mouth",
+          "drop_zone": "ingredients",
+          "collider": {
+            "from": [
+              1,
+              4,
+              1
+            ],
+            "to": [
+              15,
+              13,
+              15
+            ]
+          }
+        },
+        {
+          "id": "push_0",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_0",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[0]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "push_1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_1",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[1]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "push_2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_2",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[2]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "push_3",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_3",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[3]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "push_4",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_4",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[4]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "push_5",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "pickable": false,
+          "children": [
+            {
+              "id": "item_5",
+              "pos": [
+                8,
+                8,
+                8
+              ],
+              "slot": {
+                "slot": "ingredients[5]",
+                "size": 3.2,
+                "counts": "hover",
+                "highlight": false,
+                "display": "flat",
+                "ghost_alpha": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "served",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "slot": {
+            "slot": "served",
+            "size": 3.2,
+            "highlight": false
+          }
+        },
+        {
+          "id": "scoop",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -60,
+            180,
+            0
+          ],
+          "scale": 0.3,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "soup",
+          "$comment": "Takes the click of an empty hand over a finished soup while a bowl from the inventory is offered; off otherwise.",
+          "collider": {
+            "from": [
+              3,
+              1,
+              3
+            ],
+            "to": [
+              13,
+              6.5,
+              13
+            ]
+          }
+        },
+        {
+          "id": "sunk",
+          "$comment": "The surface of the soup, moved to its level by the code: takes the click of an empty hand off anything floating while something went in without floating (milk poured, an egg cracked, sugar dissolved), and it comes back out. Off otherwise.",
+          "collider": {
+            "from": [
+              4,
+              -0.3,
+              4
+            ],
+            "to": [
+              12,
+              0.3,
+              12
+            ]
+          }
+        },
+        {
+          "id": "melt_0",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "melt_1",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "melt_2",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "melt_3",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "melt_4",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "melt_5",
+          "pos": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            -90,
+            180,
+            0
+          ],
+          "scale": 0.2,
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "$comment": "What a hand brings over the soup and pours, cracks or shakes out (a bottle of milk, an egg, sugar), moved by the code in scene pixels; one for each ingredient slot.",
+          "id": "hand_0",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "hand_1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "hand_2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "hand_3",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "hand_4",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "hand_5",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "$comment": "The inside of an egg cracked over the soup, dropping into it.",
+          "id": "spill_0",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "spill_1",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "spill_2",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "spill_3",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "spill_4",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "spill_5",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hidden": true,
+          "pickable": false
+        },
+        {
+          "id": "dish_0",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_1",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_2",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_3",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_4",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_5",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_6",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_7",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_8",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_9",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_10",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_11",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_12",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_13",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_14",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_15",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_16",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_17",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_18",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_19",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_20",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_21",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_22",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_23",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_24",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_25",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_26",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_27",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_28",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_29",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_30",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_31",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_32",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_33",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_34",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_35",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_36",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_37",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_38",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_39",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_40",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_41",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_42",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_43",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_44",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_45",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_46",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "dish_47",
+          "hidden": true,
+          "pickable": false,
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "pos": [
+        16.6,
+        18.01574,
+        19.20031
+      ],
+      "rotation": [
+        -50.19442890773481,
+        180,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "dial_track",
+      "pos": [
+        16.6,
+        18.03151,
+        19.21663
+      ],
+      "rotation": [
+        -50.19442890773481,
+        180,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "dial",
+      "pos": [
+        16.6,
+        18.04728,
+        19.23295
+      ],
+      "rotation": [
+        -50.19442890773481,
+        180,
+        0
+      ],
+      "pickable": false
+    },
+    {
+      "id": "preview",
+      "pos": [
+        16.6,
+        18.07883,
+        19.2656
+      ],
+      "rotation": [
+        -50.19442890773481,
+        0,
+        0
+      ],
+      "scale": 0.125,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -12,
+          -12,
+          -12
+        ],
+        "to": [
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "id": "book_open",
+      "pos": [
+        -0.33,
+        23.13844,
+        26.41003
+      ],
+      "rotation": [
+        -50.19442890773481,
+        180,
+        0
+      ],
+      "scale": 0.69,
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      },
+      "pickable": true
+    }
+  ]
+}

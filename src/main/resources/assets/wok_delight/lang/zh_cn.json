@@ -1,0 +1,14 @@
+{
+  "block.wok_delight.wok": "炒锅",
+  "item.wok_delight.spatula": "锅铲",
+  "wok_delight.station.fill": "点击左侧食谱书选菜，或直接放入食材",
+  "wok_delight.station.cold": "需要已点燃的炉灶或其他热源",
+  "wok_delight.station.first_stir": "拖动锅铲扫过食材  %s/%s",
+  "wok_delight.station.toss": "第一轮完成 · 握住锅柄向上甩动，或轻点锅柄颠锅",
+  "wok_delight.station.second_stir": "拖动锅铲扫过食材  %s/%s",
+  "wok_delight.station.finish": "翻炒完成，等待出锅",
+  "wok_delight.station.ready": "料理完成 · 用配方要求的容器盛出；Shift 批量盛出",
+  "wok_delight.station.handle": "锅柄 · 上甩或轻点颠锅",
+  "wok_delight.station.ladle": "拖动锅铲扫过食材",
+  "block.wok_delight.steamer": "蒸锅"
+}

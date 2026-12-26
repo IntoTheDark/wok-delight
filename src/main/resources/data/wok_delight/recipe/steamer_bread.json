@@ -1,0 +1,18 @@
+{
+  "type": "wok_delight:kitchenware",
+  "cookware": "steamer",
+  "ingredients": [
+    "minecraft:wheat",
+    "farmersdelight:cabbage_leaf"
+  ],
+  "result": {
+    "id": "minecraft:bread",
+    "count": 2
+  },
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "recipe_book_tab": "meals",
+  "cooking_time": 120,
+  "experience": 0.2
+}

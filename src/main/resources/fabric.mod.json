@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "wok_delight",
+  "name": "Wok Delight",
+  "version": "3.1.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "kitchen.WokDelight"
+    ],
+    "client": [
+      "kitchen.motion.MotionClient"
+    ]
+  },
+  "mixins": [
+    "wok_delight.mixins.json",
+    {
+      "config": "wok_preview.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.4.1",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "farmersdelight": "*",
+    "diegesis": ">=1.0.0-beta.29",
+    "handson_delight": ">=1.9.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "block.wok_delight.wok": "Wok",
+  "item.wok_delight.spatula": "Wok Spatula",
+  "wok_delight.station.fill": "Click the recipe book on the left or add ingredients",
+  "wok_delight.station.cold": "Place the wok on a lit stove or another heat source",
+  "wok_delight.station.first_stir": "Drag through ingredients  %s/%s",
+  "wok_delight.station.toss": "First round complete · Flick the handle upward or click it to toss",
+  "wok_delight.station.second_stir": "Drag through ingredients  %s/%s",
+  "wok_delight.station.finish": "Flips complete. Wait for the dish to finish.",
+  "wok_delight.station.ready": "Ready · Serve with the required container; Shift serves a batch",
+  "wok_delight.station.handle": "Wok handle · Flick upward or click to toss",
+  "wok_delight.station.ladle": "Drag through ingredients",
+  "block.wok_delight.steamer": "Steamer"
+}

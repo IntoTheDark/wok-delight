@@ -1,0 +1,19 @@
+{
+  "type": "wok_delight:kitchenware",
+  "cookware": "steamer",
+  "ingredients": [
+    "minecraft:coal",
+    "minecraft:raw_iron",
+    "minecraft:raw_iron"
+  ],
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 3
+  },
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "recipe_book_tab": "misc",
+  "cooking_time": 160,
+  "experience": 0.7
+}

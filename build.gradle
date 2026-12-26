@@ -1,0 +1,98 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+def dependencyJars = files(
+        'libs/fabric-api-0.170.0+26.4.1.jar',
+        'libs/FarmersDelight-26.4-3.6.32+refabricated.jar',
+        'libs/diegesis-fabric-26.4.1-1.0.0-beta.29.jar',
+        'libs/handson_delight-fabric-26.4.1-1.9.2.jar'
+)
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly dependencyJars
+    testCompileOnly dependencyJars
+    testRuntimeOnly dependencyJars
+    compileOnly fileTree('libs/fabric-modules') { include '*.jar' }
+}
+
+loom {
+    mods {
+        wok_delight {
+            sourceSet sourceSets.main
+        }
+    }
+    runs {
+        client {
+            client()
+            configName = 'Fabric Client'
+            ideConfigGenerated(true)
+            runDir('run')
+        }
+        server {
+            server()
+            configName = 'Fabric Server'
+            ideConfigGenerated(true)
+            runDir('run-server')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs.addAll(['-proc:none'])
+}
+
+tasks.register('headlessCheck', JavaExec) {
+    group = 'verification'
+    description = 'Runs the original 3.0.11 headless checks (WokSteps, Sweep, scene CODEC, flip angles, delegation).'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'SceneCheck'
+    args file('src/main/resources/assets/handson_delight/diegesis/scenes/wok_workshop.json').absolutePath
+    workingDir projectDir
+}
+
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('headlessCheck')
+}
+
+tasks.register('exportJar', Copy) {
+    group = 'distribution'
+    description = 'Copies the single built mod jar into dist/.'
+    dependsOn tasks.named('jar')
+    from(tasks.named('jar').flatMap { it.archiveFile })
+    into layout.projectDirectory.dir('dist')
+}
+
+tasks.named('build') {
+    finalizedBy tasks.named('exportJar')
+}
+
+def prepareClientMods = tasks.register('prepareClientMods', Copy) {
+    from(fileTree('libs') { include '*.jar' })
+    into layout.projectDirectory.dir('run/mods')
+}
+
+tasks.named('runClient') {
+    dependsOn tasks.named('jar'), prepareClientMods
+}
